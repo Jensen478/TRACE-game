@@ -1,0 +1,10 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "trace-hidden-pattern",
+  "post": { "dir": "dist/client", "entrypoints": { "default": { "inline": true, "entry": "splash.html" }, "game": { "entry": "game.html", "height": "tall" } } },
+  "server": { "dir": "dist/server", "entry": "index.cjs" },
+  "permissions": { "redis": true, "reddit": { "enable": true, "scope": "user" } },
+  "menu": { "items": [{ "label": "Create TRACE daily puzzle", "description": "Create a TRACE Interactive Post", "location": "subreddit", "forUserType": "moderator", "endpoint": "/internal/menu/post-create" }] },
+  "triggers": { "onAppInstall": "/internal/triggers/on-app-install" },
+  "scripts": { "dev": "vite build --watch", "build": "vite build" }
+}
